@@ -12,12 +12,13 @@ def to_tex(
     cs: np.ndarray,
     fraction: bool = True,
     limit_denominator: int | None = None,
+    number_equations: bool = False,
 ) -> str:
     if not fraction:
         cs = np.round(cs, 3)
 
     max_order = get_max_order(derivative, order)
-    s = rf"\begin{{alignat}}{{{5 + max_order}}}"
+    s = rf"\begin{{alignat{'' if number_equations else '*'}}}{{{5 + max_order}}}"
 
     for k, (j, c) in enumerate(zip(js, cs)):
         if k != 0:
@@ -50,6 +51,6 @@ def to_tex(
 
         s += r"\bigg)"
 
-    s += "\n" r"\end{alignat}"
+    s += "\n" rf"\end{{alignat{'' if number_equations else '*'}}}"
 
     return s
