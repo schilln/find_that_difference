@@ -4,23 +4,17 @@ import numpy as np
 def get_max_order(derivative: int, order: int) -> int:
     """Get the maximum order to be considered in the linear algebra problem.
 
-    Notes
-    -----
-    For example, consider a second-order approximation of u'(x). One solves a
-    system of Taylor polynomials of the form
+    For example, consider a second-order approximation of the derivative u'(x).
+    One solves a system of Taylor polynomials of the form
 
     $$
     u(x0 + h) ~ u(x0) + h u'(x0) + (h^2 / 2) u''(x0) + (h^3 / 3!) u'''(x0).
     $$
 
-    To obtain an approximation of u'(x), we'll need to divide by h. To make the
-    approximation second-order, we need to ensure that the O(h^2) is zero so
-    that the first error term is O(h^3), and then dividing by h yields O(h^3) /
-    h = O(h^2) error.
-
-    Thus the maximum order to be considered is order of the derivative plus the
-    order of the error, minus one since it doesn't matter what constants are on
-    the error term.
+    To obtain an approximation of u'(x), we need to divide by h. To make the
+    approximation second-order, we ensure that the O(h^2) term is zero, yielding
+    an error of O(h^3). Thus, the maximum order to be considered is the order of
+    the derivative plus the order of the error, minus one.
 
     Parameters
     ----------
@@ -51,16 +45,16 @@ def get_taylor_matrix(
     nodes
         Nodes to be included
 
-        For example, nodes = [-1, 2] will allow approximations of the form
+        For example, `nodes = [-1, 2]` allows approximations of the form
 
         $$ a u(x_{j - 1}) + b u(x_{j + 2}). $$
 
-        Note fractional steps are allowed, e.g., nodes = (-1/2, 1/2).
+        Note that fractional steps are allowed, e.g., `nodes = [-1/2, 1/2]`.
 
     Returns
     -------
     taylor_matrix
-        Matrix of coefficients. Column j corresponds to nodes[j]. The entries
+        Matrix of coefficients. Column j corresponds to `nodes[j]`. The entries
         are the coefficients on consecutive terms in the Taylor polynomial.
 
         For example, given node[j] = a (corresponding to a step a * h), this
@@ -80,6 +74,8 @@ def get_taylor_matrix(
 def get_rhs(derivative: int, order: int) -> np.ndarray:
     """Get right-hand side of linear algebra problem.
 
+    Parameters
+    ----------
     derivative
         Desired derivative to be approximated
     order
@@ -88,8 +84,8 @@ def get_rhs(derivative: int, order: int) -> np.ndarray:
     Returns
     -------
     rhs
-        Vector of zeros of length max_order + 1 (plus one to accommodate
-        zero-order term in linear system) with 1 in component at index
+        Vector of zeros of length `max_order + 1` (plus one to accommodate
+        the zero-order term in the linear system) with a 1 in the component at index
         `derivative`
     """
 
@@ -113,8 +109,8 @@ def get_coefficients(
 ) -> np.ndarray:
     """Get coefficients on nodes for finite-difference approximation.
 
-    Get the coefficients on `nodes` to obtain approximation of `derivative` of
-    `order` error.
+    Get the coefficients on `nodes` to obtain an approximation of order
+    `derivative` with error of order `order`
 
     Parameters
     ----------
@@ -125,16 +121,16 @@ def get_coefficients(
     nodes
         Nodes to be included
 
-        For example, nodes = [-1, 2] will allow approximations of the form
+        For example, `nodes = [-1, 2]` allows approximations of the form
 
         $$ a u(x_{j - 1}) + b u(x_{j + 2}). $$
 
-        Note fractional steps are allowed, e.g., nodes = (-1/2, 1/2).
+        Note that fractional steps are allowed, e.g., `nodes = [-1/2, 1/2]`
 
     Returns
     -------
     coefficients
-        Vector of coefficients by which to multiply each entry in nodes
+        Vector of coefficients by which to multiply each entry in `nodes`
     """
     mat = get_taylor_matrix(derivative, order, nodes)
     rhs = get_rhs(derivative, order)

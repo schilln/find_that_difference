@@ -15,7 +15,7 @@ def to_tex(
     number_equations: bool = False,
 ) -> str:
     """Generate LaTeX showing sum of Taylor polynomials using the amsmath
-    `alignat` environment.
+    alignat environment.
 
     Parameters
     ----------
@@ -26,9 +26,13 @@ def to_tex(
     nodes
         Nodes to be included
     coefficients
-        Coefficients on the Taylor polynomials corresponding to each node
+        Vector of coefficients by which to multiply each entry in `nodes`
+        (output from `get_coefficients`)
     fraction
         True to write coefficients as fractions, False to write rounded decimals
+    limit_denominator
+        Maximum denominator for fraction approximation (if None, use default of
+        fractions.Fraction.limit_denominator)
     number_equations
         False to use `alignat*`, True to use `alignat`
 
