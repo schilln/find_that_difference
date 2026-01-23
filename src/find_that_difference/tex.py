@@ -8,19 +8,46 @@ from .coefficients import get_max_order
 def to_tex(
     derivative: int,
     order: int,
-    js: np.ndarray,
-    cs: np.ndarray,
+    nodes: np.ndarray,
+    coefficients: np.ndarray,
     fraction: bool = True,
     limit_denominator: int | None = None,
     number_equations: bool = False,
 ) -> str:
+    """Generate LaTeX showing sum of Taylor polynomials using the amsmath
+    alignat environment.
+
+    Parameters
+    ----------
+    derivative
+        Desired derivative to be approximated
+    order
+        Desired order of error
+    nodes
+        Nodes to be included
+    coefficients
+        Vector of coefficients by which to multiply each entry in `nodes`
+        (output from `get_coefficients`)
+    fraction
+        True to write coefficients as fractions, False to write rounded decimals
+    limit_denominator
+        Maximum denominator for fraction approximation (if None, use default of
+        fractions.Fraction.limit_denominator)
+    number_equations
+        False to use `alignat*`, True to use `alignat`
+
+    Returns
+    -------
+    output
+        String containing LaTeX
+    """
     if not fraction:
-        cs = np.round(cs, 3)
+        coefficients = np.round(coefficients, 3)
 
     max_order = get_max_order(derivative, order)
     s = rf"\begin{{alignat{'' if number_equations else '*'}}}{{{5 + max_order}}}"
 
-    for k, (j, c) in enumerate(zip(js, cs)):
+    for k, (j, c) in enumerate(zip(nodes, coefficients)):
         if k != 0:
             s += r" \\"
         s += "\n  "
