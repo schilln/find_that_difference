@@ -2,7 +2,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from .coefficients import get_max_order
+from .solve import get_max_order
 
 
 def to_tex(
