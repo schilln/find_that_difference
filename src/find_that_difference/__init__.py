@@ -1,4 +1,4 @@
-from .coefficients import get_coefficients
+from .solve import get_coefficients
 from .tex import to_tex
 
 __all__ = [
